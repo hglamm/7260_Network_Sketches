@@ -1,0 +1,16 @@
+=== Experiment D: S-level (one-bit-oracle) attack vs. NitroSketch ===
+
+  row 0: alarm fired after 505 candidates (30250 probe packets for this row)
+  row 1: alarm is ALREADY tripped before we even start searching this row -- incidental cross-row noise. Stopping here.
+
+Total probe packets used: 30250
+Rows deliberately targeted before the alarm tripped: 1 / 4 (stopped early)
+Target's TRUE query value after the attack: 100
+
+Interpretation: the one-bit oracle still fully breaks NitroSketch,
+at roughly the same 10x raw-packet tax seen in
+blackbox_attack.py -- the alarm only cares about the live estimate
+crossing a threshold, which is unaffected by whether most sends
+were silently sampled out along the way. As with every other
+adversary level tested in this folder, NitroSketch's performance
+optimization changes attacker COST, not attacker SUCCESS.

@@ -1,4 +1,29 @@
-Traceback (most recent call last):
-  File "C:\Users\hannah\OneDrive\Desktop\GT\CS\7260\7260_Network_Sketches\count_min\blackbox_attack.py", line 57, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
+=== Experiment C: Black-box adaptive attack (keyed hash) ===
+
+Target's estimate before attack: 1
+
+Searching for a cover set via insert+query interaction only...
+  row 0: found collision after 1101 probes
+  row 1: found collision after 521 probes
+  row 2: found collision after 542 probes
+  row 3: found collision after 105 probes
+
+Total probe packets needed: 2273 (took 0.6s)
+For comparison: Experiment B's OFFLINE search on a table of width 512 would take on the order of 512 tries per row too, in principle -- but those are free, local hash computations. Here, every single one of these 2273 probes was a real packet sent to the live system.
+
+ Cumulative extra budget |  Target estimate
+                      10 |            22004
+                      30 |            22008
+                      60 |            22018
+                     100 |            22031
+                     150 |            22039
+
+Interpretation: a black-box adaptive attacker CAN still find a
+working cover set against a keyed hash -- the key being secret
+doesn't make the sketch immune. What changes is COST: the attacker
+needed thousands of real probe packets (and an observable query
+channel) instead of a free offline search. That cost gap is
+exactly what Experiment D's keyed-hash defense is claimed to buy,
+and exactly what a real deployment would need to make large
+enough to be impractical (e.g. by rate-limiting queries or hiding
+exact estimates from outside observers).

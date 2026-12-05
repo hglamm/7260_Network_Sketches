@@ -1,4 +1,13 @@
-Traceback (most recent call last):
-  File "C:\Users\hannah\OneDrive\Desktop\GT\CS\7260\7260_Network_Sketches\univmon\baseline.py", line 17, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
+=== Experiment A: UnivMon benign baseline ===
+max_level=6, per-level d=4, w=512, 10 trials
+
+Heavy-hitter frequency relative error: 0.0600 +/- 0.0108
+Distinct-key-count relative error:     0.0490 +/- 0.0210
+
+Interpretation: both query types work reasonably well on benign
+traffic. The frequency query needs no rescaling at all -- a key's
+whole volume lands at one level undiluted. The distinct-count
+query DOES rely on the 2^level rescale, and is accurate here
+precisely because the attacker hasn't yet tried to make that
+rescale work against the defender -- see
+level_rescaling_attack.py for what happens when it does.

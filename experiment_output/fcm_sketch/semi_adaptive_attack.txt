@@ -1,0 +1,22 @@
+=== Experiment D: S-level (one-bit-oracle) attack vs. FCM-Sketch ===
+
+Target's TRUE query value (not visible to this attacker): 3
+Alarm already tripped? False
+
+  row 0: alarm fired after 866 candidates (259550 probe packets for this row)
+  row 1: alarm is ALREADY tripped before we even start searching this row -- incidental cross-row noise. Stopping here.
+
+Total probe packets used: 259550
+Rows deliberately targeted before the alarm tripped: 1 / 4 (stopped early)
+Target's TRUE query value after the attack: 63
+
+Interpretation: the one-bit oracle still fully breaks FCM-Sketch,
+at a packet cost in the same ballpark as the numeric-oracle
+attack in blackbox_attack.py -- retrying a candidate up to
+6 times absorbs the probabilistic 'did
+this attempt actually increment the counter' uncertainty the same
+way it does in probabilistic_counter_attack.py, just aimed at
+finding a collision instead of forcing a known cell upward. As
+with every sketch in this project, the move from a numeric oracle
+to a one-bit alarm costs the attacker some search convenience, not
+success.

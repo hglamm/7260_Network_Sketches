@@ -1,0 +1,29 @@
+=== Experiment C: B-level (black-box) attack vs. HyperLogLog ===
+
+Filling with 400 distinct benign items first, so this isn't the trivially-easy empty-register regime...
+Estimate after background traffic: 388.9 (true distinct count: 400)
+
+Searching LIVE (no hash knowledge) for candidates that actually move the reported estimate, keeping only confirmed hits...
+
+Found 64 estimate-moving candidates out of 1138 real packets sent (every single one of those 1138 packets was live traffic the sketch actually processed).
+Estimate after the live search: 1662.2
+
+Control: 1138 genuinely random (non-searched) packets on top of the same background traffic -- estimate: 1729.6
+
+Interpretation: the black-box attacker's targeted search and the
+control's blind insertion land in the SAME ballpark here, for a
+simple reason -- sending `tried` packets total is `tried` packets
+total either way, and the search didn't get to skip any of them.
+The real gap with public_hash_attack.py isn't in how many
+candidates it takes to find inflation-worthy keys (same order of
+magnitude either way, same underlying rarity), it's in WHERE that
+search happens: the W-level attacker runs the identical search
+offline, silently, with zero packets touching the live sketch,
+and only ever sends the keys already confirmed to work. The
+B-level attacker has no choice but to run that exact same search
+live, which means every single trial -- successful or not -- is a
+real, observable packet the live system actually processed. For
+HyperLogLog specifically, losing hash knowledge doesn't make the
+attack impossible or even meaningfully more expensive in volume --
+it just forces the entire search to happen in full view, in real
+traffic, rather than in a free offline computation beforehand.

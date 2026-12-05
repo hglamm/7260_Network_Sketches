@@ -1,4 +1,11 @@
-Traceback (most recent call last):
-  File "C:\Users\hannah\OneDrive\Desktop\GT\CS\7260\7260_Network_Sketches\elastic\harness.py", line 37, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
+=== harness.py (Elastic Sketch) self-test ===
+Check 1 (top-5 heaviest flows resident in heavy part): 5 / 5
+    b'flow-0': true=21981, estimate=21981, resident=True, exact=True
+    b'flow-1': true=10935, estimate=10935, resident=True, exact=True
+    b'flow-2': true=7344, estimate=7344, resident=True, exact=True
+    b'flow-3': true=5491, estimate=5491, resident=True, exact=True
+    b'flow-4': true=4416, estimate=4416, resident=True, exact=True
+Check 2 (heavy-hitter relative error): 0.0049 (expect small)
+Check 3 (evictions so far): 2685
+
+All self-tests passed. harness.py is ready to build on.

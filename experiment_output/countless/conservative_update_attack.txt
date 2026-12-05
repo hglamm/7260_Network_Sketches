@@ -1,4 +1,23 @@
-Traceback (most recent call last):
-  File "C:\Users\hannah\OneDrive\Desktop\GT\CS\7260\7260_Network_Sketches\countless\conservative_update_attack.py", line 33, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
+=== Experiment B: cover-set attack vs. CountLess vs. plain Count-Min ===
+
+Offline cover-set search: 1975 candidates tried.
+
+ Cumulative budget |  Plain Count-Min |    CountLess
+                10 |                6 |            5
+                30 |               12 |           10
+                60 |               20 |           18
+               100 |               30 |           28
+               150 |               43 |           41
+
+Interpretation: the cover-set attack inflates the target's
+estimate at THE SAME RATE on both sketches -- conservative update's
+benign-traffic benefit does not transfer into any security benefit
+here, because the attacker's own cover-set keys have no other
+traffic competing for their buckets, so conservative update never
+finds a reason to hold them back. This mirrors the SALSA finding
+in salsa/public_hash_attack.py: a design feature that genuinely
+improves benign-case accuracy can still do nothing at all against
+a deliberate, targeted attacker -- the two properties (benign
+accuracy and adversarial robustness) are simply not the same
+thing, and a defense-cost table that only measures one of them
+would be missing exactly this case.

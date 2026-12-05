@@ -1,0 +1,18 @@
+=== Experiment D: B-level (black-box) attack vs. Elastic Sketch's light part ===
+
+Saturating every heavy-part slot (same reason as light_part_attack.py: so the target and every candidate always fall through to the light part)...
+Target resident in heavy part? False (should be False)
+Target's query value before discovery: 7
+
+Discovery cost: 3762 total probe packets
+Target's query value right after discovery: 4011
+
+Target's query value after 350 further budget packets: 4361
+Target resident in heavy part at the end? False (should still be False)
+
+Interpretation: a flow that never earns a heavy-part slot is just
+as exposed to a numeric-oracle attacker as it is to the offline
+W-level attacker in light_part_attack.py -- Elastic Sketch's
+extra machinery (the heavy part) offers this flow no protection
+at any adversary level, because none of it ever engages for a
+flow that isn't big enough to win a slot in the first place.

@@ -1,4 +1,17 @@
-Traceback (most recent call last):
-  File "C:\Users\hannah\OneDrive\Desktop\GT\CS\7260\7260_Network_Sketches\hyperloglog\baseline.py", line 12, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
+=== Experiment A: HyperLogLog benign baseline ===
+m=2^10=1024 registers, true distinct count=50000, 10 trials
+
+Theoretical standard error (1.04/sqrt(m)): 0.0325
+
+[CRC32 (public hash)]
+  Signed relative error: -0.0033 +/- 0.0082 (95% CI)
+  (should be close to 0, with spread near the theoretical std err of 0.0325)
+
+[Keyed BLAKE2b (secret hash)]
+  Signed relative error: +0.0041 +/- 0.0180 (95% CI)
+  (should be close to 0, with spread near the theoretical std err of 0.0325)
+
+Interpretation: on BENIGN, non-sequential traffic, CRC32 and a
+keyed hash should both be close to unbiased. (We deliberately
+avoid sequential flow keys here -- see the comment in
+make_distinct_stream() in harness.py for why that matters.)

@@ -1,4 +1,16 @@
-Traceback (most recent call last):
-  File "C:\Users\hannah\OneDrive\Desktop\GT\CS\7260\7260_Network_Sketches\nitrosketch\baseline.py", line 14, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
+=== Experiment A: NitroSketch vs. plain Count-Min (benign traffic) ===
+d=4, w=2048, sample_period=10 (samples ~10% of packets), 10 trials
+
+Plain Count-Min heavy-hitter error:  0.0266 +/- 0.0042
+NitroSketch heavy-hitter error:      0.1118 +/- 0.0058
+NitroSketch touches the underlying sketch on only 1/10 = 10% of packets -- a real, direct CPU-cost saving.
+
+Interpretation: NitroSketch trades some extra estimation error
+(from only seeing a sampled subset of traffic) for a large
+reduction in per-packet work (10x fewer sketch
+touches). On benign traffic, that trade looks reasonable -- the
+error increase is noticeable but not dramatic. The real risk isn't
+the sampling itself, it's that the SCHEDULE deciding which packets
+get sampled is public and deterministic -- see
+sampling_schedule_attack.py for what an attacker who knows that
+schedule can do with it.

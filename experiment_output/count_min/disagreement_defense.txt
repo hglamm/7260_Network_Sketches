@@ -1,4 +1,28 @@
-Traceback (most recent call last):
-  File "C:\Users\hannah\OneDrive\Desktop\GT\CS\7260\7260_Network_Sketches\count_min\disagreement_defense.py", line 41, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
+=== Experiment E: Two-sketch disagreement defense ===
+
+Calibrating threshold on 30 BENIGN trials...
+  benign worst-case disagreement: mean=19.2, 95th pct=29.7, 99th pct=34.1
+
+Running 30 ATTACK trials (cover-set attack on sketch #1 only)...
+  attacked-flow disagreement: mean=34.5, min=22.0, max=47.0
+
+   Threshold |  Benign false-alarm rate |  Attack detection rate
+    95th pct |                    6.67% |                 83.33%
+    99th pct |                    3.33% |                 50.00%
+
+Interpretation: by construction, the 95th-pct threshold has a
+~5% false-alarm rate on benign traffic (that's what '95th
+percentile' means). What matters is the DETECTION rate at that
+same threshold -- if it's much higher than the false-alarm rate,
+the two-sketch disagreement signal is a genuinely useful defense
+signal, cheap to add (it costs one extra sketch's worth of
+memory and hashing per packet) and effective against exactly
+the offline/public-hash attack from Experiments B and D.
+
+Caveat to discuss in your report: this defense assumes the
+attacker only targets ONE of the two sketches' hash functions.
+A black-box adaptive attacker (Experiment C's style) with query
+access to BOTH sketches' outputs could in principle search for a
+cover set that inflates both simultaneously -- at roughly double
+the probe cost. That's a natural extension experiment if you
+have time.

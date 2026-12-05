@@ -1,4 +1,37 @@
-Traceback (most recent call last):
-  File "C:\Users\hannah\OneDrive\Desktop\GT\CS\7260\7260_Network_Sketches\fcm_sketch\probabilistic_counter_attack.py", line 37, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
+=== Experiment B: FCM-Sketch probabilistic-counter retry attack ===
+
+   Step (c -> c+1) |  Attempts used |  Expected (2^c) |  Cumulative attempts |  Reconstructed estimate
+0 ->            1 |              1 |               1 |                    1 |                       1
+1 ->            2 |              1 |               2 |                    2 |                       3
+2 ->            3 |              1 |               4 |                    3 |                       7
+3 ->            4 |              4 |               8 |                    7 |                      15
+4 ->            5 |             14 |              16 |                   21 |                      31
+5 ->            6 |             17 |              32 |                   38 |                      63
+6 ->            7 |              3 |              64 |                   41 |                     127
+7 ->            8 |             75 |             128 |                  116 |                     255
+8 ->            9 |            259 |             256 |                  375 |                     511
+9 ->           10 |            490 |             512 |                  865 |                    1023
+10 ->           11 |            656 |            1024 |                 1521 |                    2047
+11 ->           12 |           2608 |            2048 |                 4129 |                    4095
+
+Final reconstructed estimate after forcing the counter to 12: 4095 (cost so far: 4129 attacker packets)
+
+Repeating the full climb 30 times to check the exponential-cost pattern is consistent, not a fluke of one run:
+  Total packets to force 12 steps, across 30 independent runs: mean=4605, std=2701, min=1285, max=11654
+  Theoretical expectation (sum of 2^c for c=0..11): 4095
+
+Interpretation: unlike every other sketch in this project, where
+attacker cost scales LINEARLY with however much inflation they
+want, FCM-Sketch's packet cost to keep inflating ONE cell grows
+EXPONENTIALLY with how far it's already been pushed -- confirmed
+here both by the per-step table and by repeating the climb many
+times and seeing the same pattern, not just a one-off result.
+This means a one-bit oracle (the same adversary capability that
+fully breaks Count-Min's keyed-hash defense in
+count_min/semi_adaptive_attack.py) still eventually succeeds here
+-- the attacker is never actually BLOCKED -- but the packet budget
+needed to reach very large reported values becomes impractical
+quickly, a natural throttle that has nothing to do with hashing,
+hidden keys, or detection, just the shape of the counter itself.
+This is a genuinely different, and more favorable, ferocity
+profile than this project's other sketches show.

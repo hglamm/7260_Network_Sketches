@@ -1,4 +1,8 @@
-Traceback (most recent call last):
-  File "C:\Users\hannah\OneDrive\Desktop\GT\CS\7260\7260_Network_Sketches\count_min\harness.py", line 16, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
+=== harness.py self-test ===
+Check 1 (no underestimates): 0 violations (expect 0)
+Check 2 (ARE on heavy hitters only): 0.0225 (expect small, e.g. < 0.2)
+  (for comparison, ARE over ALL flows incl. rare ones: 2.1747 -- naturally large, see docstring)
+Check 3 (benign heavy-hitter F1): precision=0.948 recall=1.000 f1=0.973 (expect f1 close to 1.0)
+  true heavy hitters: 110, estimated: 116
+
+All self-tests passed. harness.py is ready to build on.

@@ -1,4 +1,23 @@
-Traceback (most recent call last):
-  File "C:\Users\hannah\OneDrive\Desktop\GT\CS\7260\7260_Network_Sketches\salsa\public_hash_attack.py", line 25, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
+=== Experiment B: Count-Min cover-set attack vs. SALSA-CMS ===
+
+Offline cover-set search: 1863 candidates tried.
+
+ Cumulative budget |  Plain Count-Min |    SALSA-CMS
+                10 |                2 |            2
+                30 |                5 |            5
+                60 |               14 |           14
+               100 |               19 |           19
+               150 |               29 |           29
+
+Final merge fraction on the attacked SALSA sketch: 0.0000
+
+Interpretation: if SALSA-CMS's numbers track plain Count-Min's
+closely, the attack transfers unchanged -- SALSA's merging isn't
+protecting anything here because this attack budget never
+triggers merges on the LOW-traffic buckets it's using, so SALSA
+is just behaving like plain Count-Min for this attack. That is
+itself a useful finding: a defense's claimed benefit (a merge
+event changing the layout) only kicks in once traffic actually
+crosses the overflow threshold -- a targeted low-and-slow attack
+may never trigger it. See merge_exploit_attack.py for what
+happens when the attacker deliberately forces a merge instead.

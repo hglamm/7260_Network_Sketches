@@ -1,0 +1,21 @@
+=== Experiment C: B-level (black-box) attack vs. NitroSketch ===
+
+Target's query value before discovery: 0
+
+Discovery cost: 33700 total probe packets sent (of which only 1 in 10 was ever actually accepted into the sketch)
+Target's query value right after discovery: 40000
+
+Target's query value after 350 further budget rounds (3500 raw packets sent): 43500
+
+Interpretation: a black-box attacker who doesn't even know the
+hash function still fully succeeds here, but pays roughly
+10x more RAW packets than they would against plain
+Count-Min for the discovery phase, because 9 out
+of every 10 sends is silently dropped before it ever
+reaches the sketch. Once the W-level attacker in
+sampling_schedule_attack.py also knows WHEN the accepted ticks
+land, that 10x packet tax disappears completely --
+so NitroSketch's sampling schedule adds real cost for a B-level
+attacker, but that cost is really a side effect of not knowing
+the schedule's phase, not a security property of the sampling
+itself, and it evaporates for anyone who learns the schedule.

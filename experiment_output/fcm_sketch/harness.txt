@@ -1,4 +1,5 @@
-Traceback (most recent call last):
-  File "C:\Users\hannah\OneDrive\Desktop\GT\CS\7260\7260_Network_Sketches\fcm_sketch\harness.py", line 38, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
+=== harness.py (FCM-Sketch) self-test ===
+Check 1 (heavy-hitter relative error): 0.4544 (expect noticeably higher than plain Count-Min's ~2-3% -- Morris counters trade memory for extra variance, especially at high counts)
+Check 2 (memory per cell): 1 byte (int8) here for teaching clarity, but a real Morris counter needing counts up to ~10^18 fits in just 6 bits -- vs. Count-Min's usual 32+ bits
+
+All self-tests passed. harness.py is ready to build on.

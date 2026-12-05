@@ -1,4 +1,5 @@
-Traceback (most recent call last):
-  File "C:\Users\hannah\OneDrive\Desktop\GT\CS\7260\7260_Network_Sketches\countless\harness.py", line 31, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
+=== harness.py (CountLess) self-test ===
+Check 1 (no underestimates -- conservative update still only ever raises counters): 0 violations (expect 0)
+Check 2 (heavy-hitter relative error): 0.0087 (expect lower than plain Count-Min's ~2-3% -- this is conservative update's real, documented benign-traffic benefit)
+
+All self-tests passed. harness.py is ready to build on.

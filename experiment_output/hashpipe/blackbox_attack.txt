@@ -1,0 +1,13 @@
+=== Experiment C: B-level (black-box) erasure attack vs. HashPipe ===
+
+Target's own traffic: 200 packets' worth of volume
+Target tracked? True  Estimate: 200
+
+Flooding distinct, overwhelming-count random candidates in batches of 500, checking after each batch whether the target has been fully erased (the only signal a numeric query() readback can actually give here)...
+
+Traceback (most recent call last):
+  File "C:\Users\hannah\workspace\7260\7260_Network_Sketches\hashpipe\blackbox_attack.py", line 72, in <module>
+    candidate = f"bb-flood-{rng.randint(0, 2**63)}".encode()
+  File "numpy\\random\\mtrand.pyx", line 796, in numpy.random.mtrand.RandomState.randint
+  File "numpy\\random\\_bounded_integers.pyx", line 2881, in numpy.random._bounded_integers._rand_int32
+ValueError: high is out of bounds for int32

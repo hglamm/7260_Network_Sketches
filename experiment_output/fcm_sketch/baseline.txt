@@ -1,4 +1,15 @@
-Traceback (most recent call last):
-  File "C:\Users\hannah\OneDrive\Desktop\GT\CS\7260\7260_Network_Sketches\fcm_sketch\baseline.py", line 15, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
+=== Experiment A: FCM-Sketch vs. plain Count-Min (benign traffic) ===
+d=4, w=2048, 10 trials
+
+FCM-Sketch heavy-hitter error:   0.4706 +/- 0.0110
+Plain Count-Min heavy-hitter error: 0.0266 +/- 0.0042
+Memory ratio (Count-Min bits / FCM-Sketch bits): 10.7x
+
+Interpretation: FCM-Sketch shows meaningfully higher error than
+plain Count-Min on this traffic, but uses roughly 10x less memory
+per cell -- the real, measured version of the trade the design
+claims to make. See probabilistic_counter_attack.py for a genuinely
+different kind of finding: because each increment is only
+probabilistic, this design turns out to be HARDER to keep
+inflating the more an attacker has already pushed it, unlike every
+other sketch in this project.

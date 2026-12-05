@@ -1,4 +1,6 @@
-Traceback (most recent call last):
-  File "C:\Users\hannah\OneDrive\Desktop\GT\CS\7260\7260_Network_Sketches\salsa\harness.py", line 34, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
+=== harness.py (SALSA-CMS) self-test ===
+Check 1 (no underestimates): 0 violations (expect 0)
+Check 2 (merge fraction): 0.6191 of column-pairs have merged (expect > 0 -- if 0, lower overflow_threshold or raise traffic volume)
+Check 3 (heavy-hitter relative error): 0.0944 (expect small, e.g. < 0.3 -- some accuracy loss from merging is normal)
+
+All self-tests passed. harness.py is ready to build on.

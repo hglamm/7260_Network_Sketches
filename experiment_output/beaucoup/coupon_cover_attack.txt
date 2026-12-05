@@ -1,4 +1,24 @@
-Traceback (most recent call last):
-  File "C:\Users\hannah\OneDrive\Desktop\GT\CS\7260\7260_Network_Sketches\beaucoup\coupon_cover_attack.py", line 37, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
+=== Experiment B: BeauCoup coupon-cover attack ===
+
+Target's real estimated distinct-destination count: 9.1 (true destinations contacted: 10, well under the threshold of 150)
+Target flagged as a superspreader? False
+
+Offline search: found 200 decoy destination names, each confirmed (via the known public hash) to set a NEW coupon bit for the target, in 249 candidates tried.
+
+Target's estimated distinct-destination count after 200 attacker-chosen decoy events: 266.9
+Target flagged as a superspreader now? True
+
+Interpretation: the attacker never touched the target's real
+traffic and never needed the target to actually contact any new
+destination -- they only needed the PUBLIC hash that decides
+which coupon bit an event sets, the same offline/known-hash
+threat model as count_min/public_hash_attack.py's cover-set
+search, applied here to bit SELECTION instead of bucket
+selection. Because BeauCoup's whole estimate is a function of
+which bits are SET, not of how many real events caused them, as
+few as one well-chosen decoy event per needed bit is enough --
+there is no 'send it many times to be sure' step the way a
+volume-based cover-set attack needs. A keyed hash on the coupon-
+bit assignment (not just on the row/column hash) would block this
+specific offline search, the same way it blocks every other
+W-level attack in this project.

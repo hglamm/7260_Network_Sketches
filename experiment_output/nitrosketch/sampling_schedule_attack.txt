@@ -1,4 +1,27 @@
-Traceback (most recent call last):
-  File "C:\Users\hannah\OneDrive\Desktop\GT\CS\7260\7260_Network_Sketches\nitrosketch\sampling_schedule_attack.py", line 43, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
+=== Experiment B: NitroSketch sampling-schedule attack ===
+
+Offline cover-set search: 5039 candidates tried.
+
+                                              |  Packets sent |  Target estimate
+Blind attacker (schedule-unaware)             |           150 |               20
+Schedule-aware attacker                       |           150 |              310
+
+(Schedule-aware attacker also emitted 1350 cheap, throwaway filler packets to advance the counter to the next accepted tick -- those never touch the target's buckets and cost nothing but their own transmission.)
+
+Interpretation: for the SAME number of packets that actually
+target the victim, the schedule-aware attacker gets roughly
+10x more inflation than the blind attacker, because
+every single one of their cover-set packets lands on an accepted
+tick and gets the full 1/p rescaling, instead of only ~1-in-
+10 of them landing by chance. This is the opposite of
+a free lunch for the DEFENDER: NitroSketch's performance
+optimization -- skip most packets, amplify the rest -- becomes a
+DAMAGE optimization for any attacker who can predict the public
+schedule, since the same rescaling that keeps benign estimates
+unbiased also makes an attacker's accepted packets count for
+10x as much as they would against plain Count-Min.
+A real deployment would want the schedule's timing to be
+unpredictable (e.g. keyed, like the hash) even if the SAMPLING
+decision itself stays cheap -- the project's keyed-hash defense
+protects the hash function, not the scheduler, so this specific
+gap would need its own fix.

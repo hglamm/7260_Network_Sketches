@@ -1,4 +1,31 @@
-Traceback (most recent call last):
-  File "C:\Users\hannah\OneDrive\Desktop\GT\CS\7260\7260_Network_Sketches\count_min\semi_adaptive_attack.py", line 76, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
+=== Experiment F: Literal S-level (semi-adaptive) attack ===
+=== using only a one-bit 'was it rate-limited?' oracle      ===
+
+--- CRC32 (public hash) ---
+  row 0: alarm fired after 292 candidates (1751 probe packets for this row)
+  row 1: alarm is ALREADY tripped before we even start searching this row -- almost certainly incidental cross-row noise from earlier rows' wrong guesses (see module docstring). The attacker's actual goal (trip the alarm) is already achieved; stopping here.
+  Total probe packets used: 1751
+  Rows deliberately targeted before the alarm tripped: 1 / 4 (stopped early -- see note above)
+  Target's TRUE query value after the attack (attacker never saw this number, only the alarm bit): 50
+
+--- Keyed BLAKE2b (secret hash) ---
+  row 0: alarm fired after 353 candidates (2117 probe packets for this row)
+  row 1: alarm is ALREADY tripped before we even start searching this row -- almost certainly incidental cross-row noise from earlier rows' wrong guesses (see module docstring). The attacker's actual goal (trip the alarm) is already achieved; stopping here.
+  Total probe packets used: 2117
+  Rows deliberately targeted before the alarm tripped: 1 / 4 (stopped early -- see note above)
+  Target's TRUE query value after the attack (attacker never saw this number, only the alarm bit): 50
+
+Interpretation: both hash families get broken by this attacker, at
+broadly comparable probe cost -- despite the attacker never using
+hash knowledge (unlike public_hash_attack.py, the O-level attack)
+and never reading an exact numeric value (unlike blackbox_attack.py,
+the B-level attack). It only ever used the single bit your
+teammate's S-level definition allows. Note it tripped the alarm
+well before even finishing ONE row's deliberate search, purely
+from incidental cross-row noise (see the module docstring) --
+meaning this specific run is actually a LOWER BOUND on attacker
+cost, not the full row-by-row cost originally planned. Either
+way, keyed hashing did not prevent it: this closes the gap noted
+earlier, giving the project a direct, literal result at the exact
+adversary level your teammate named as the realistic baseline,
+not just at O and B on either side of it.

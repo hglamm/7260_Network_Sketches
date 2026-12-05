@@ -1,0 +1,24 @@
+=== Experiment D: S-level (one-bit-oracle) attack vs. CountLess and plain Count-Min ===
+
+--- Plain Count-Min ---
+  row 0: alarm fired after 286 candidates (1715 probe packets for this row)
+  row 1: alarm is ALREADY tripped before we even start searching this row -- incidental cross-row noise. Stopping here.
+  Total probe packets used: 1715
+  Rows deliberately targeted before the alarm tripped: 1 / 4 (stopped early)
+  Target's TRUE query value after the attack: 50
+
+--- CountLess ---
+  row 0: alarm fired after 286 candidates (1715 probe packets for this row)
+  row 1: alarm is ALREADY tripped before we even start searching this row -- incidental cross-row noise. Stopping here.
+  Total probe packets used: 1715
+  Rows deliberately targeted before the alarm tripped: 1 / 4 (stopped early)
+  Target's TRUE query value after the attack: 50
+
+Interpretation: the one-bit oracle still fully breaks CountLess,
+at a cost in the same ballpark as plain Count-Min -- conservative
+update's benign-traffic accuracy benefit continues to provide no
+measurable protection at this adversary level either. Across all
+three levels this project tests (W, B, S), CountLess's defense
+story is the same as its W-level result in
+conservative_update_attack.py: a real, free accuracy win on
+ordinary traffic, and no adversarial robustness improvement at all.

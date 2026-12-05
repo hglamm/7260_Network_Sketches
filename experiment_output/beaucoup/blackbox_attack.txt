@@ -1,0 +1,24 @@
+=== Experiment C: B-level (black-box) attack vs. BeauCoup ===
+
+Target's real estimated distinct-destination count: 9.1 (true destinations contacted: 10, well under the threshold of 150)
+Target flagged as a superspreader? False
+
+No hash knowledge -- probing with single candidate destinations, keeping only the ones the numeric estimate confirms were new...
+
+Total candidate destinations sent: 152
+Of those, confirmed useful (estimate actually moved): 122  (the rest silently re-set an already-set bit -- no way to tell in advance without the hash)
+
+Target's estimated distinct-destination count now: 151.3
+Target flagged as a superspreader now? True
+
+Interpretation: the black-box attacker still fully succeeds --
+same false superspreader alarm, same zero disruption to the
+target's real traffic -- but pays for every wasted guess as a
+REAL packet actually sent, where the W-level attacker in
+coupon_cover_attack.py rejects those candidates for free, offline,
+before ever sending anything. The gap between the two attackers'
+costs here is exactly the value of knowing the public coupon-bit
+hash: it turns a trial-and-error live search into a guaranteed-hit
+offline one, which is the same structural advantage W-level
+attackers get against every sketch in this project, just applied
+here to bit selection instead of row/column selection.

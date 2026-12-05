@@ -1,4 +1,47 @@
-Traceback (most recent call last):
-  File "C:\Users\hannah\OneDrive\Desktop\GT\CS\7260\7260_Network_Sketches\hashpipe\eviction_erasure_attack.py", line 59, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
+=== Experiment B: HashPipe eviction/erasure attack ===
+
+Target's own traffic: 200 packets' worth of volume
+Target tracked? True  Estimate: 200 (should be exact)
+
+Step 1: pre-occupy every LATER stage's slot (the ones the target
+would land in if it were ever carried there) with an overwhelming
+filler, found offline via the known public per-stage hash. (We
+plant each filler directly as that slot's resident occupant --
+the end state of the slow-but-straightforward bootstrapping
+described in the module docstring -- rather than re-simulating
+every intermediate eviction hop it would take to legitimately
+walk a key down to that stage.)
+  stage 1: placed a filler with count 1000000
+  stage 2: placed a filler with count 1000000
+  stage 3: placed a filler with count 1000000
+
+Target still tracked and exact after the trap is set (the trap
+doesn't touch the target's OWN stage-0 slot): True, estimate=200
+
+Step 2: spring the trap -- flood a key that collides with the
+target at its CURRENT stage (stage 0), with just enough count to
+evict it:
+  stage 0: flooded 201 packets (target's 200 + 1)
+
+Total attacker packets for the whole erasure: 3000201 (dominated by the 3 pre-staged fillers, which are a ONE-TIME setup cost -- the same
+trap, once laid, would erase ANY future target sharing that same
+hash chain for only 201 marginal packets each time).
+
+Target tracked anywhere in the pipeline now? False
+Target's query answer now: 0 (a confident, exact-looking ZERO -- indistinguishable from 'this flow never existed,' even though it sent 200 real packets throughout this entire experiment and never stopped.)
+
+Interpretation: unlike every inflation attack elsewhere in this
+project, the attacker here never needed to touch the target's own
+traffic, guess a secret, or read back a numeric estimate -- just
+the same public, offline hash knowledge as the W-level attacker in
+count_min/public_hash_attack.py, applied to a structurally
+different goal: erasure instead of inflation. Once the per-stage
+traps are laid (a one-time cost), erasing a specific target costs
+roughly its own traffic volume in extra packets -- CHEAPER against
+quieter targets, the opposite of how most sketch attacks in this
+project scale with target size. A keyed hash would block the
+offline slot-search the same way it blocks Count-Min's cover-set
+search, but the underlying design flaw -- losing one vote means
+vanishing completely, not just losing resolution -- would remain,
+the same way a B-level or S-level adversary still breaks Count-Min
+even after keyed hashing closes off the W-level route.

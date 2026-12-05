@@ -1,0 +1,24 @@
+=== Experiment D: S-level (one-bit-oracle) attack vs. HyperLogLog ===
+
+Estimate after background traffic: 436.2 (true distinct count: 400)
+Alarm already tripped (threshold=1500)? False
+
+Attacker: blind-flooding batches of 50 distinct random candidates, checking only the one-bit alarm after each batch (no numeric readback at all)...
+
+Alarm tripped after 20 batches (1000 total candidate packets).
+
+Control: an equally-ordinary surge of 1050 genuinely benign distinct items trips the exact same alarm at about the same point (1050 packets).
+
+Interpretation: the attacker succeeds, but gains nothing from
+being an attacker -- a one-bit cardinality alarm cannot tell a
+deliberately chosen flood of distinct keys apart from an
+ordinary traffic surge of the same size, because both affect
+HyperLogLog's registers the exact same way on average. This is
+the sharpest version of this project's collapse finding: for a
+population-level metric with no per-item identity to target,
+losing the numeric oracle costs nothing extra, because the
+numeric oracle was never a real shortcut over brute force to
+begin with (see blackbox_attack.py). The only attacker who
+actually gets a structural shortcut here is the W-level attacker
+in public_hash_attack.py, who can identify the rare high-value
+keys OFFLINE, before ever sending a single packet.

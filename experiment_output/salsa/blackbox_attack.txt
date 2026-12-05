@@ -1,0 +1,25 @@
+=== Experiment D: B-level (black-box) attack vs. SALSA-CMS and plain Count-Min ===
+
+--- Plain Count-Min ---
+  Target's query value before discovery: 7
+  Discovery cost: 3598 total probe packets
+  Target's query value right after discovery: 6007
+  Target's query value after 350 further budget packets: 6013
+
+--- SALSA-CMS ---
+  Target's query value before discovery: 7
+  Discovery cost: 2745 total probe packets
+  Target's query value right after discovery: 7027
+  Target's query value after 350 further budget packets: 7204
+  Merge fraction at the end: 1.0000
+
+Interpretation: the B-level attacker's probe-and-diff search cares
+only about whether the target's reported ESTIMATE moves by the
+exact probe amount -- it never needs to know whether a bucket is
+merged or not, so the search mechanics transfer to SALSA-CMS
+completely unchanged from plain Count-Min. Any difference in final
+numbers comes from whether the large PROBE_BUMP values themselves
+happened to trigger merges along the way, not from any extra
+resistance SALSA's design offers -- the same 'attack transfers
+largely unchanged' finding as the W-level attack in
+public_hash_attack.py, now confirmed for the B-level attacker too.

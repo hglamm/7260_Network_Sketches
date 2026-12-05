@@ -1,0 +1,22 @@
+=== Experiment D: S-level (one-bit-oracle) attack vs. UnivMon's per-key frequency query ===
+
+Target key lands at pyramid level 0
+Target's TRUE query value (not visible to this attacker): 1
+Alarm already tripped? False
+
+  row 0: alarm fired after 541 candidates (3245 probe packets for this row)
+  row 1: alarm is ALREADY tripped before we even start searching this row -- incidental cross-row noise. Stopping here.
+
+Total probe packets used: 3245
+Rows deliberately targeted before the alarm tripped: 1 / 4 (stopped early)
+Target's TRUE query value after the attack: 52
+
+Interpretation: the one-bit oracle still fully breaks UnivMon's
+per-key frequency query, at a cost in the same ballpark as the
+numeric-oracle attack in blackbox_attack.py, carrying the same
+level-landing tax discussed there. As with the distinct-count
+query (see hyperloglog/semi_adaptive_attack.py for the directly
+transferable argument), only a W-level attacker who knows the
+public hash can skip the level tax entirely, by choosing keys
+that are guaranteed to land on the right level before ever
+sending them.

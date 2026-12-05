@@ -1,4 +1,26 @@
-Traceback (most recent call last):
-  File "C:\Users\hannah\OneDrive\Desktop\GT\CS\7260\7260_Network_Sketches\elastic\heavy_part_eviction_attack.py", line 40, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
+=== Experiment C: Elastic Sketch heavy-part eviction attack ===
+
+Target's own traffic: 500 packets' worth of volume
+Target resident in heavy part? True
+Target's estimate: 500 (should be exact, = 500)
+
+Found a key sharing the target's heavy slot via an offline search of the public hash (this is a W-level / known-hash attacker, same as the count_min folder's offline cover-set attack).
+
+Target evicted after 1501 attacker packets (3.00x the target's own traffic volume -- consistent with eviction_ratio=3, which requires neg_vote > pos_vote * 3).
+
+Target resident in heavy part now? False
+Target's estimate right after eviction: 500 (its exact pre-eviction count, now frozen in the light part alongside everyone else's traffic -- and from this point on it is read with the SAME collision-based estimator as plain Count-Min: see light_part_attack.py for how little further effort it takes to inflate it from here.)
+
+Interpretation: the heavy part's exact-count guarantee only holds
+while a flow keeps winning its slot's internal vote -- and winning
+that vote has NOTHING to do with hash collisions or cover sets.
+An attacker who can identify the target's slot (trivial under a
+public hash, and the ONLY thing the attacker needs to know) can
+buy an eviction directly, at a cost that scales with the target's
+own traffic volume times the eviction_ratio -- cheaper for
+quieter targets, and entirely independent of sketch width. This is
+a failure mode that comes FROM the heavy/light split itself, not
+from Elastic Sketch inheriting Count-Min's weaknesses: a feature
+built to protect big flows is also a lever an attacker can pull
+on purpose, exactly the kind of 'feature -> failure mode' entry
+your robustness matrix is organized around.

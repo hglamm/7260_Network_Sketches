@@ -1,4 +1,13 @@
-Traceback (most recent call last):
-  File "C:\Users\hannah\OneDrive\Desktop\GT\CS\7260\7260_Network_Sketches\countless\baseline.py", line 9, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
+=== Experiment A: CountLess vs. plain Count-Min (benign traffic) ===
+d=4, w=512, 10 trials
+
+Plain Count-Min heavy-hitter error: 0.2673 +/- 0.0089
+CountLess heavy-hitter error:       0.0085 +/- 0.0017
+
+Interpretation: CountLess's conservative-update rule measurably
+reduces overestimation on benign traffic, exactly as the design
+intends -- a real, free accuracy win for the same memory budget
+and the same hash functions as plain Count-Min. See
+conservative_update_attack.py for whether that same rule offers
+any protection against a deliberate attacker, as opposed to
+ordinary incidental collisions.

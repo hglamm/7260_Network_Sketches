@@ -1,4 +1,6 @@
-Traceback (most recent call last):
-  File "C:\Users\hannah\OneDrive\Desktop\GT\CS\7260\7260_Network_Sketches\univmon\harness.py", line 35, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
+=== harness.py (UnivMon) self-test ===
+Check 1 (keys per level, should roughly halve each level up): {0: 2440, 1: 1280, 2: 674, 3: 303, 4: 152, 5: 77, 6: 74}
+Check 2 (heavy-hitter relative error): 0.0454 (expect small -- frequency queries use raw, unrescaled per-level counts)
+Check 3 (distinct-count estimate): true=5000, estimate=4736, relative error=0.0528
+
+All self-tests passed. harness.py is ready to build on.

@@ -1,4 +1,26 @@
-Traceback (most recent call last):
-  File "C:\Users\hannah\OneDrive\Desktop\GT\CS\7260\7260_Network_Sketches\elastic\light_part_attack.py", line 25, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
+=== Experiment B: cover-set attack against Elastic Sketch's light part ===
+
+Saturated all 512 heavy slots (3048 candidates tried).
+Target resident in heavy part? False (should be False)
+Target's estimate before attack: 1
+
+Offline cover-set search against the light part: 1471 candidates tried.
+
+ Cumulative budget |  Target estimate
+                10 |                3
+                30 |                8
+                60 |               15
+               100 |               25
+               150 |               37
+
+Target resident in heavy part after attack? False (should still be False -- the
+cover-set keys only ever touch the light part's hash buckets, never the heavy part's.)
+
+Interpretation: a flow that never earns a heavy-part slot gets no
+protection at all from Elastic Sketch's extra machinery -- it is
+exactly as exposed to the classic offline cover-set attack as it
+would be under plain Count-Min, because the light part IS plain
+Count-Min. Elastic Sketch's security story, such as it is, rests
+entirely on being resident in the heavy part; see
+heavy_part_eviction_attack.py for what happens when an attacker
+targets that residency directly.

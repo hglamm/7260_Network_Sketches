@@ -1,0 +1,44 @@
+=== Experiment C: B-level (black-box) attack vs. UnivMon's per-key frequency query ===
+
+Target key lands at pyramid level 0 (the shallow, common case -- about half of all keys land here)
+Target's query value before discovery: 4
+
+  row 0: collision found after 2752 candidates tried
+  row 1: collision found after 1110 candidates tried
+  row 2: collision found after 1092 candidates tried
+  row 3: collision found after 4485 candidates tried
+
+Discovery cost: 9439 total probe packets sent
+Target's query value right after discovery: 4008
+
+Target's query value after 350 further budget rounds: 4358
+
+Interpretation: the per-key frequency query is just an ordinary
+Count-Min sketch underneath, so the same probe-and-diff attack
+that breaks plain Count-Min breaks it here too, in the same
+number of per-row candidates once a candidate happens to land at
+the target's level. Since this target sits at the common,
+shallow level 0, that 'once' happens about half the time, so
+discovery cost is close to plain Count-Min's. A target whose
+traffic happened to hash to a DEEPER level would cost roughly
+2^level times more candidates to even START the per-row search,
+since a candidate first has to land on that same rare level by
+chance before it can possibly collide in a row there -- the
+pyramid structure adds its own multiplicative tax on top of the
+usual row-cover-set cost, purely as a side effect of partitioning
+traffic by level, with no extra benefit to the defender (the
+attack still fully succeeds once that tax is paid).
+
+Note on the OTHER query, distinct_estimate(): that query is a
+population-level cardinality metric, structurally identical to
+HyperLogLog's -- and it shows the exact same 'collapse toward
+brute force' finding under B/S-level adversaries that
+hyperloglog/blackbox_attack.py and hyperloglog/semi_adaptive_
+attack.py demonstrate directly: without hash knowledge, an
+attacker cannot aim a candidate at a specific deep level the way
+level_rescaling_attack.py's W-level attacker does, and is left
+with no better option than flooding real distinct keys -- which
+is indistinguishable from, and no more effective than, an
+ordinary traffic surge of the same size. See those two scripts
+for the full, directly transferable demonstration rather than
+repeating it here.

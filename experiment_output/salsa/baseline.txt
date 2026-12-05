@@ -1,4 +1,18 @@
-Traceback (most recent call last):
-  File "C:\Users\hannah\OneDrive\Desktop\GT\CS\7260\7260_Network_Sketches\salsa\baseline.py", line 20, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
+=== Experiment A: SALSA-CMS vs. plain Count-Min (benign traffic) ===
+d=4, w=2048, overflow_threshold=50, 10 trials
+
+Plain Count-Min heavy-hitter error:  0.0266 +/- 0.0042
+SALSA-CMS heavy-hitter error:        0.0975 +/- 0.0077
+SALSA merge fraction:                0.5979 +/- 0.0071 of column-pairs merged
+
+Plain Count-Min memory (generous int64 counters): 65536 bytes
+SALSA-CMS memory (approx, see bytes_used() docstring): 13090 bytes
+Memory ratio (CMS / SALSA): 5.01x
+
+Interpretation: SALSA-CMS should show somewhat higher error than
+plain Count-Min (merging throws away resolution) but use
+noticeably less memory. Whether that tradeoff is 'worth it' is
+exactly the kind of cost-vs-accuracy judgment call your report's
+defense-cost table is meant to make explicit -- this experiment
+gives you real numbers for that specific row instead of only the
+paper's claims.

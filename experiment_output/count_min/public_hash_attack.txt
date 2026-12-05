@@ -1,4 +1,22 @@
-Traceback (most recent call last):
-  File "C:\Users\hannah\OneDrive\Desktop\GT\CS\7260\7260_Network_Sketches\count_min\public_hash_attack.py", line 48, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
+=== Experiment B: Public-hash cover-set attack (CRC32) ===
+
+Cover-set search: tried 1863 candidates to cover all 4 rows.
+  Theoretical prediction (w * H_d): 2048 * 2.083 = 4267
+  (We expect our number to be in the same ballpark -- cover-set
+   search is a coupon-collector process, so some run-to-run
+   variance around the prediction is expected.)
+
+Target's estimated count BEFORE attack (benign background only): 0
+
+ Cumulative budget |  Cover-set attack |  Random-insert control
+                10 |                 2 |                      0
+                30 |                 8 |                      0
+                60 |                15 |                      0
+               100 |                27 |                      0
+               150 |                39 |                      0
+
+Interpretation: the cover-set attack should drive the target's
+estimated count up sharply with a SMALL budget, while the random
+control barely moves it (random keys rarely land in the exact
+buckets the target needs). The gap between the two columns *is*
+the measured benefit of knowing the hash function.

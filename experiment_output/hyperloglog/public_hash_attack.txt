@@ -1,4 +1,19 @@
-Traceback (most recent call last):
-  File "C:\Users\hannah\OneDrive\Desktop\GT\CS\7260\7260_Network_Sketches\hyperloglog\public_hash_attack.py", line 43, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
+=== Experiment B: Public-hash offline inflation attack (HLL) ===
+
+Searching for 64 crafted keys (one per register, rank >= 10)...
+  Found all 64 keys after 143320 candidate evaluations.
+  (rough prediction, m * 2^target_rank: 65536 -- same ballpark, exact match not expected since this is a randomized search)
+
+                               |  Items inserted |  Cardinality estimate
+Crafted inflation attack       |              64 |               64210.8
+Random-insert control          |              64 |                  57.7
+
+Inflation factor vs. control: 1113.8x
+
+Interpretation: the random control's estimate should land close
+to its true count (as in Experiment A). The crafted attack's
+estimate should be dramatically higher, despite inserting the
+EXACT SAME NUMBER of items -- the only difference is which items
+were chosen. That gap is the measured cost of CRC32 being public:
+the attacker computed this entirely offline, with zero contact
+with the live sketch.

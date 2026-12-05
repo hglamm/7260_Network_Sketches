@@ -1,4 +1,11 @@
-Traceback (most recent call last):
-  File "C:\Users\hannah\OneDrive\Desktop\GT\CS\7260\7260_Network_Sketches\beaucoup\harness.py", line 40, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
+=== harness.py (BeauCoup) self-test ===
+Check 1 (superspreader flows flagged, with estimate vs. true):
+    b'flow-0': true_distinct=500, estimate=679, flagged=True
+    b'flow-1': true_distinct=500, estimate=513, flagged=True
+    b'flow-2': true_distinct=500, estimate=747, flagged=True
+    b'flow-3': true_distinct=500, estimate=608, flagged=True
+    b'flow-4': true_distinct=500, estimate=564, flagged=True
+  -> 5 / 5 true superspreaders flagged
+Check 2 (false positives among 1995 benign flows): 0
+
+All self-tests passed. harness.py is ready to build on.

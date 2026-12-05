@@ -1,4 +1,21 @@
-Traceback (most recent call last):
-  File "C:\Users\hannah\OneDrive\Desktop\GT\CS\7260\7260_Network_Sketches\elastic\baseline.py", line 22, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
+=== Experiment A: Elastic Sketch vs. plain Count-Min (benign traffic) ===
+heavy_slots=512, light d=4, light w=2048, 10 trials
+
+Top-10 true flows resident in heavy part: 9.8 / 10 on average
+Top-10 flows reported EXACTLY right -- Elastic: 9.3 / 10  vs. Count-Min: 2.0 / 10 (Count-Min has no notion of
+  'exact' -- it gets lucky only when a flow's row-minimum bucket
+  happens to carry no other traffic)
+All heavy-hitters (>0.1% of traffic) relative error -- Elastic: 0.0064 +/- 0.0027  vs. Count-Min: 0.0322 +/- 0.0076
+Eviction events per trial: 2140 +/- 228
+
+Interpretation: Elastic Sketch beats plain Count-Min on both
+metrics. It gets most of the true top-10 flows EXACTLY right (not
+just 'close'), something plain Count-Min cannot do by design --
+the real, measured benefit of storing a few keys explicitly. It
+also does better on the broader heavy-hitter set, because any flow
+that loses a heavy-part challenge is still recorded immediately in
+the light part (as insurance), rather than only landing there
+after accumulating enough volume to force an eviction. See
+light_part_attack.py for how exposed that light part still is on
+its own, and heavy_part_eviction_attack.py for what happens when
+an attacker deliberately targets heavy-part residency itself.

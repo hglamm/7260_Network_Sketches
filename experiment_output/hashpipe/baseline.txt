@@ -1,4 +1,21 @@
-Traceback (most recent call last):
-  File "C:\Users\hannah\OneDrive\Desktop\GT\CS\7260\7260_Network_Sketches\hashpipe\baseline.py", line 24, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
+=== Experiment A: HashPipe vs. plain Count-Min (benign traffic) ===
+stages=4, width=512, 10 trials
+
+HashPipe: true top-10 flows tracked EXACTLY: 10.0 / 10 on average
+HashPipe: small flows (true count <= 3) reported as a flat, wrong ZERO: 89.9% of them (this is HashPipe's one-sided UNDERcount failure mode)
+HashPipe: drop-off-the-pipeline events per trial: 27823
+Plain Count-Min heavy-hitter relative error (same traffic): 0.0322 +/- 0.0076 (Count-Min NEVER underestimates, by design -- it just gets noisy on small flows, it never reports a confident, flat zero for a flow that actually sent traffic)
+
+Interpretation: the two sketches fail in opposite directions.
+Count-Min always overestimates a little (safe for 'is this at
+least X' alarms, since it can never hide real traffic) but never
+gives an exact answer for anyone. HashPipe gives the true heavy
+hitters an EXACT answer -- better than Count-Min can ever do for
+them -- but is willing to silently and confidently report ZERO for
+a flow that did send real traffic, simply because it lost every
+stage of the pipeline. Which failure mode is worse depends
+entirely on the deployment: a 'did this flow exist at all' audit
+tool should fear HashPipe's false zeros; a 'how much did my known
+heavy flow send' tool should prefer HashPipe's exactness. See
+eviction_erasure_attack.py for how an attacker can force this
+false-zero outcome onto a SPECIFIC, chosen target on purpose.

@@ -1,4 +1,16 @@
-Traceback (most recent call last):
-  File "C:\Users\hannah\OneDrive\Desktop\GT\CS\7260\7260_Network_Sketches\hashpipe\harness.py", line 42, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
+=== harness.py (HashPipe) self-test ===
+    b'flow-0': true=21981, estimate=21981, tracked=True, exact=True
+    b'flow-1': true=10935, estimate=10935, tracked=True, exact=True
+    b'flow-2': true=7344, estimate=7344, tracked=True, exact=True
+    b'flow-3': true=5491, estimate=5491, tracked=True, exact=True
+    b'flow-4': true=4416, estimate=4416, tracked=True, exact=True
+    b'flow-5': true=3639, estimate=3639, tracked=True, exact=True
+    b'flow-6': true=3122, estimate=3122, tracked=True, exact=True
+    b'flow-7': true=2670, estimate=2670, tracked=True, exact=True
+    b'flow-8': true=2401, estimate=2401, tracked=True, exact=True
+    b'flow-9': true=2223, estimate=2223, tracked=True, exact=True
+Check 1 (top-10 flows tracked exactly): 10 / 10
+Check 2 (small flows reported as exact zero -- the undercount failure mode Count-Min cannot have): 392 / 436 small flows
+Check 3 (total drop-off-the-end events): 27555
+
+All self-tests passed. harness.py is ready to build on.

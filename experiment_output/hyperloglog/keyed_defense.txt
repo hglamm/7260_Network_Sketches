@@ -1,4 +1,26 @@
-Traceback (most recent call last):
-  File "C:\Users\hannah\OneDrive\Desktop\GT\CS\7260\7260_Network_Sketches\hyperloglog\keyed_defense.py", line 14, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
+=== Experiment C: Keyed-hash defense vs. HLL inflation attack ===
+
+Attacker computes a cover set OFFLINE against CRC32 (as in Experiment B)...
+  Found 64 crafted keys after 143320 offline candidate evaluations.
+
+Sketch                                   |  Cardinality estimate
+CRC32 (attack designed for this)         |               64210.8
+Keyed hash (different secret key)        |                  60.2
+Random-insert control (CRC32 sketch)     |                  57.7
+
+Interpretation: the keyed-hash estimate should land close to the
+random control (both near the TRUE count of 64), while CRC32 spikes to many times that --
+the same pattern as count_min/keyed_defense.py. Keyed hashing
+defeats the OFFLINE/public-hash version of this attack on HLL
+too, which is a useful cross-sketch confirmation for your report:
+the same defense generalizes across two structurally different
+sketch families (sum-based Count-Min, max-based HyperLogLog).
+
+Caveat (parallel to Count-Min's Experiment C): we have not here
+tested a black-box, insert+query-only version of this attack
+against the keyed HLL. That is a natural extension -- the
+probe-and-diff idea from count_min's blackbox_attack.py would
+need to be adapted, since HLL's query only returns one global
+cardinality number, not a per-key estimate, so detecting 'did my
+candidate raise a specific register' is less direct than for
+Count-Min and would need its own oracle design.

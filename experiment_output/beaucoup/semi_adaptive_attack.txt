@@ -1,0 +1,20 @@
+=== Experiment D: S-level (one-bit-oracle) attack vs. BeauCoup ===
+
+Target's true distinct destinations: 10, well under the threshold of 150
+Alarm already tripped? False
+
+Blind-flooding batches of 40 distinct random candidate destinations, checking only the one-bit alarm after each batch...
+
+Alarm tripped after 4 batches (160 total candidate destinations sent).
+
+Target flagged as a superspreader now? True
+
+Interpretation: the one-bit oracle still fully breaks BeauCoup,
+and -- unlike every per-row search in this project -- needs no
+careful per-candidate bookkeeping at all, because a wasted guess
+here can never set the target back, only fail to help. The
+packet cost lands in the same ballpark as the numeric-oracle
+attack in blackbox_attack.py: both are paying, in real sent
+packets, for not knowing the public coupon-bit hash that would
+let the W-level attacker in coupon_cover_attack.py skip every
+wasted guess for free, offline.

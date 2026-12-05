@@ -1,4 +1,31 @@
-Traceback (most recent call last):
-  File "C:\Users\hannah\OneDrive\Desktop\GT\CS\7260\7260_Network_Sketches\univmon\level_rescaling_attack.py", line 38, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
+=== Experiment B: UnivMon distinct-count rescaling attack ===
+
+Distinct-count estimate before attack (benign traffic only): 80
+
+Offline search: found 20 keys that all hash to level 6 in 1339 candidates tried (expected around 1280 by chance -- this is cheap because a key only needs ONE specific hash value, not a full per-row cover set).
+
+Distinct-count estimate after 20 attacker packets (one each, all landing at level 6): 1408
+  -> inflation factor: 17.6x
+
+                                              |     Before |      After
+Targeted level-6 attack                       |         80 |       1408
+Control (ordinary random keys)                |         80 |         88
+
+Interpretation: 20 real packets -- a trivial
+amount of traffic for any attacker -- inflated the distinct-count
+estimate by 17.6x. Before the attack, the deepest
+level with enough observed keys to be used was a shallow one (a
+small or no rescale); each attacker packet was deliberately chosen
+(via a cheap offline search of the public hash) to land at level
+6 instead, and once enough of them arrived, the
+estimator's own 'use the deepest qualifying level' rule switched
+to reading that level -- applying its full 2^6 = 64x rescale to a population the attacker mostly
+fabricated. The same number of ordinary random packets barely
+moves the estimate at all, because they land wherever chance puts
+them -- mostly at shallow levels with little or no rescale. This
+is the same root
+cause as the HyperLogLog inflation attack in this project
+(hyperloglog/public_hash_attack.py): a cardinality-style estimator
+that trusts 'how deep a hash-derived signal goes' is only safe
+when the hash is unpredictable to the attacker. A keyed hash would
+block this offline search the same way it blocks HyperLogLog's.

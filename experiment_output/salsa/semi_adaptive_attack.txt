@@ -1,0 +1,29 @@
+=== Experiment E: S-level (one-bit-oracle) attack vs. SALSA-CMS and plain Count-Min ===
+
+--- Plain Count-Min ---
+  row 0: alarm fired after 475 candidates (2849 probe packets for this row)
+  row 1: alarm is ALREADY tripped before we even start searching this row -- incidental cross-row noise (see count_min/semi_adaptive_attack.py for why this happens). Stopping here.
+  Total probe packets used: 2849
+  Rows deliberately targeted before the alarm tripped: 1 / 4 (stopped early)
+  Target's TRUE query value after the attack: 50
+
+--- SALSA-CMS ---
+  row 0: alarm fired after 268 candidates (1608 probe packets for this row)
+  row 1: alarm is ALREADY tripped before we even start searching this row -- incidental cross-row noise (see count_min/semi_adaptive_attack.py for why this happens). Stopping here.
+  Total probe packets used: 1608
+  Rows deliberately targeted before the alarm tripped: 1 / 4 (stopped early)
+  Target's TRUE query value after the attack: 60
+  Merge fraction at the end: 0.8828
+
+Interpretation: the one-bit oracle only ever needs to know
+whether the alarm has tripped, which is true (or not) regardless
+of whether the bucket it just bumped happens to be merged with a
+neighbor -- so, just like the B-level and W-level attacks already
+in this folder, the S-level attack transfers to SALSA-CMS at
+essentially the same cost as it costs against plain Count-Min.
+Across all three adversary levels this project defines, SALSA's
+merging mechanism has never once reduced attacker cost for the
+classic cover-set style attack -- its only measured security
+property specific to this project is the one in
+merge_exploit_attack.py, which is a DIFFERENT attack altogether,
+not extra resistance to this one.

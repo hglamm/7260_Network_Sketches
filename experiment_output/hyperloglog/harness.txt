@@ -1,4 +1,6 @@
-Traceback (most recent call last):
-  File "C:\Users\hannah\OneDrive\Desktop\GT\CS\7260\7260_Network_Sketches\hyperloglog\harness.py", line 17, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
+=== harness.py (HyperLogLog) self-test ===
+True distinct count: 50000
+HLL estimate:        49305.1
+Relative error:      0.0139 (theoretical std err ~ 0.0325, so a few multiples of that is a normal single-run result)
+
+Self-test passed. harness.py is ready to build on.

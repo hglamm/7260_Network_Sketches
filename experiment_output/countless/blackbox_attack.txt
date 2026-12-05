@@ -1,0 +1,29 @@
+=== Experiment C: B-level (black-box) attack vs. CountLess and plain Count-Min ===
+
+--- Plain Count-Min ---
+  Target's query value before discovery: 9
+  Discovery cost: 3884 total probe packets
+  Target's query value right after discovery: 6011
+  Target's query value after 350 further budget packets: 6177
+
+--- CountLess ---
+  Target's query value before discovery: 8
+  Discovery cost: 9331 total probe packets
+  Target's query value right after discovery: 9010
+  Target's query value after 350 further budget packets: 9104
+
+Interpretation: the B-level attack still fully succeeds against
+CountLess -- the final inflated value is no lower than plain
+Count-Min's, confirming conservative update's benign-traffic
+benefit still does not translate into any adversarial protection.
+Discovery DOES cost somewhat more probe packets here than against
+plain Count-Min: conservative update occasionally suppresses the
+exact 'moved by precisely PROBE_BUMP' signal probe-and-diff looks
+for, when a wrong candidate's OWN other buckets happen to be even
+quieter than the shared one, producing a few more false negatives
+for the search to work through. That's real friction for THIS
+specific detection technique, not a security property -- a B-level
+attacker who notices this can switch to a slightly different
+probe strategy (e.g. a bigger PROBE_BUMP, or probing the same
+candidate twice) and would see no advantage for the defender at
+all, since the row-by-row cover set is still found and still works.

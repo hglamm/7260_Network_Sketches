@@ -1,0 +1,17 @@
+=== Experiment E: S-level (one-bit-oracle) attack vs. Elastic Sketch's light part ===
+
+  row 0: alarm fired after 483 candidates (2897 probe packets for this row)
+  row 1: alarm is ALREADY tripped before we even start searching this row -- incidental cross-row noise. Stopping here.
+
+Total probe packets used: 2897
+Rows deliberately targeted before the alarm tripped: 1 / 4 (stopped early)
+Target's TRUE query value after the attack: 50
+Target resident in heavy part at the end? False (should be False)
+
+Interpretation: just like the B-level and W-level attacks, the
+one-bit oracle's search mechanics have nothing to do with the
+heavy part at all -- they only ever interrogate the light part's
+row-minimum, so the attack transfers at essentially the same cost
+as it would against plain Count-Min. Across all three adversary
+levels, a flow that never earns a heavy-part slot gets zero
+additional protection from Elastic Sketch's extra machinery.

@@ -1,0 +1,27 @@
+=== Experiment C: B-level (black-box) attack vs. FCM-Sketch ===
+
+Target's query value before discovery: 7 (kept low deliberately -- see probabilistic_counter_attack.py for why pushing a counter further gets exponentially more expensive)
+
+  row 0: collision found after 898 candidates tried
+  row 1: collision found after 469 candidates tried
+  row 2: collision found after 768 candidates tried
+  row 3: collision found after 687 candidates tried
+
+Discovery cost: 846600 total probe packets sent (4 rows covered)
+Target's query value right after discovery: 511
+
+Target's query value after 100 further budget rounds: 1023
+
+Interpretation: a black-box attacker with no hash knowledge and
+no internal access -- only query() -- still fully finds a row-by-
+row cover set here, using the same 'did the reported value move'
+signal every other sketch's probe-and-diff search relies on, just
+relaxed from an exact-diff match to a looser increase test to
+account for FCM-Sketch's probabilistic, nonlinear counters. The
+one real difference from Count-Min: this search stays cheap only
+because the target was kept at a low counter value throughout --
+probabilistic_counter_attack.py shows the SAME discovery and
+inflation approach becomes exponentially more expensive per step
+once a cell has already been pushed high, a throttle unique to
+this sketch's compact-counter design and unrelated to hashing or
+detection.

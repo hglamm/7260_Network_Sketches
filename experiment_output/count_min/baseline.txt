@@ -1,4 +1,15 @@
-Traceback (most recent call last):
-  File "C:\Users\hannah\OneDrive\Desktop\GT\CS\7260\7260_Network_Sketches\count_min\baseline.py", line 21, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
+=== Experiment A: Benign baseline ===
+d=4 rows, w=2048 counters/row, 200000 packets, 5000 flows, zipf skew=1.0
+Running 10 trials for each hash family...
+
+[CRC32 (public hash)]
+  Heavy-hitter relative error: 0.0266 +/- 0.0042 (95% CI)
+  Heavy-hitter F1:             0.9849 +/- 0.0095 (95% CI)
+
+[Keyed BLAKE2b (secret hash)]
+  Heavy-hitter relative error: 0.0229 +/- 0.0019 (95% CI)
+  Heavy-hitter F1:             0.9767 +/- 0.0036 (95% CI)
+
+Interpretation: on BENIGN traffic, CRC32 and a keyed hash should
+perform about the same -- the hash family only matters once an
+attacker starts choosing inputs to exploit it (Experiments B-D).

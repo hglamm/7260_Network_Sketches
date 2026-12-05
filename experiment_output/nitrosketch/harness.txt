@@ -1,4 +1,5 @@
-Traceback (most recent call last):
-  File "C:\Users\hannah\OneDrive\Desktop\GT\CS\7260\7260_Network_Sketches\nitrosketch\harness.py", line 31, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
+=== harness.py (NitroSketch) self-test ===
+Check 1 (fraction of packets actually written to the sketch): 0.1000 (expect close to 1/10 = 0.1000)
+Check 2 (heavy-hitter relative error, scaled estimator): 0.1166 (expect modestly higher than plain Count-Min's ~2-3%, since sampling adds its own variance on top of hashing)
+
+All self-tests passed. harness.py is ready to build on.

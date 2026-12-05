@@ -1,4 +1,14 @@
-Traceback (most recent call last):
-  File "C:\Users\hannah\OneDrive\Desktop\GT\CS\7260\7260_Network_Sketches\beaucoup\baseline.py", line 13, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
+=== Experiment A: BeauCoup benign baseline ===
+d=4, w=1024, coupon bits=512, threshold=150, 10 trials
+
+True superspreaders detected: 5.0 / 5 on average
+False positives among 1995 benign flows: 0.0 on average
+
+Interpretation: with a reasonable coupon-bit budget and a
+threshold set well above ordinary flows' destination counts,
+BeauCoup's shared-memory coupon-collector scheme reliably
+separates true superspreaders from benign flows at a fraction
+of the memory a per-flow exact distinct-count tracker would
+need. See coupon_cover_attack.py for what happens when an
+attacker can choose exactly which bits an innocent flow's
+coupons land on.

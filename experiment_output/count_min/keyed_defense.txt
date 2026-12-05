@@ -1,4 +1,24 @@
-Traceback (most recent call last):
-  File "C:\Users\hannah\OneDrive\Desktop\GT\CS\7260\7260_Network_Sketches\count_min\keyed_defense.py", line 33, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
+=== Experiment D: Keyed-hash defense, tested against the ===
+=== offline attack from Experiment B                      ===
+
+Attacker found an offline cover set in 1863 candidates (computed against CRC32).
+
+After firing 150 cover-set insertions designed for CRC32:
+
+Sketch                              |   Before |    After |   Growth
+CRC32 (attack designed for this)    |        0 |       29 |       29
+Keyed hash (different secret key)   |        0 |        0 |        0
+Random-insert control (sanity check) |        0 |        0 |        0
+
+Interpretation: the keyed hash should show growth close to the
+random control (near zero) while CRC32 spikes -- same attacker
+effort, very different outcome. This is the measured benefit of
+keyed hashing AGAINST AN OFFLINE/PUBLIC-HASH ATTACKER.
+
+IMPORTANT CAVEAT (see Experiment C): this defense does NOT stop a
+black-box adaptive attacker who can only insert and query the live
+sketch. Experiment C showed that attacker can still build a
+working cover set against this exact keyed sketch, just at a much
+higher cost (thousands of real probe packets instead of a free
+offline search). Report both results together -- keyed hashing is
+a real improvement, not a complete fix.
